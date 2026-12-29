@@ -78,11 +78,6 @@ fun PlusScreen(
                 color = colors.muted,
                 modifier = Modifier.weight(1f),
             )
-            IconCircleButton(
-                icon = Icons.Rounded.AutoAwesome,
-                contentDescription = "Lodestar Plus",
-                onClick = {},
-            )
         }
         Spacer(Modifier.height(16.dp))
         ScreenHeader(eyebrow = "Lodestar Plus", title = "More ways to make focus your own.")

@@ -21,9 +21,13 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +49,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.covenants.pomodorotimer.core.model.FocusTask
+import com.covenants.pomodorotimer.core.model.TimerMode
+import com.covenants.pomodorotimer.core.model.TimerStatus
 import com.covenants.pomodorotimer.data.TimerEvent
 import com.covenants.pomodorotimer.platform.TimerNotifier
 import com.covenants.pomodorotimer.ui.AppUiState
@@ -60,6 +66,7 @@ import com.covenants.pomodorotimer.ui.screens.PlusScreen
 import com.covenants.pomodorotimer.ui.screens.RoutineScreen
 import com.covenants.pomodorotimer.ui.screens.SettingsScreen
 import com.covenants.pomodorotimer.ui.screens.TasksScreen
+import com.covenants.pomodorotimer.ui.theme.LocalOrbitColors
 import com.covenants.pomodorotimer.ui.theme.PomodoroTheme
 import java.time.LocalDate
 
@@ -206,6 +213,7 @@ fun OrbitApp(
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
     var showAddTask by rememberSaveable { mutableStateOf(false) }
+    var precisePromptSessionId by rememberSaveable { mutableStateOf<String?>(null) }
 
     var permissionTick by remember { mutableIntStateOf(0) }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -224,6 +232,26 @@ fun OrbitApp(
     // repository reconciliation so a running timer moves from an inexact to an exact alarm.
     LaunchedEffect(permissionTick) {
         if (permissionTick > 0) viewModel.reconcile()
+    }
+
+    // Ask once, on the first timed session, when precise alarms are not allowed. The Preferences
+    // screen keeps its permanent "Open Android alarm settings" link, so the prompt never repeats.
+    LaunchedEffect(
+        state.active?.sessionId,
+        state.active?.status,
+        exactAlarmsAllowed,
+        state.settings.preciseAlarmPromptSeen,
+    ) {
+        val active = state.active
+        if (active != null &&
+            active.status == TimerStatus.RUNNING &&
+            active.mode != TimerMode.STOPWATCH &&
+            !exactAlarmsAllowed &&
+            !state.settings.preciseAlarmPromptSeen &&
+            precisePromptSessionId == null
+        ) {
+            precisePromptSessionId = active.sessionId
+        }
     }
 
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -271,6 +299,15 @@ fun OrbitApp(
         ) {
             kotlinx.coroutines.delay(200L)
             navController.navigate("active") { launchSingleTop = true }
+        }
+    }
+
+    // The session can disappear from under this screen: a countdown Skip, a notification Stop,
+    // or an acknowledgement. Leaving the user on a dead 00:00 active screen feels like a freeze,
+    // so return to Home whenever the live route has no session behind it.
+    LaunchedEffect(state.active?.sessionId, route) {
+        if (route == "active" && state.active == null) {
+            navController.popBackStack("home", inclusive = false)
         }
     }
 
@@ -338,7 +375,6 @@ fun OrbitApp(
                         ActiveScreen(
                             state = state,
                             notificationsGranted = notificationsGranted,
-                            exactAlarmsAllowed = exactAlarmsAllowed,
                             onBack = { navController.popBackStack() },
                             onTogglePause = viewModel::togglePause,
                             onAddFive = viewModel::addFiveMinutes,
@@ -357,7 +393,6 @@ fun OrbitApp(
                                 navController.popBackStack("home", inclusive = false)
                             },
                             onRequestNotifications = onRequestNotifications,
-                            onRequestExactAlarm = onRequestExactAlarm,
                         )
                     }
 
@@ -400,7 +435,10 @@ fun OrbitApp(
                             onDeleteHistory = viewModel::deleteAllHistory,
                             onNavigateRoutine = { navController.navigate("routine") },
                             onNavigateConstellations = { navController.navigate("constellations") },
-                            onNavigatePlus = { navController.navigate("plus") },
+                            showPlus = BuildConfig.SHOW_PLUS,
+                            onNavigatePlus = {
+                                if (BuildConfig.SHOW_PLUS) navController.navigate("plus")
+                            },
                         )
                     }
 
@@ -428,8 +466,10 @@ fun OrbitApp(
                         )
                     }
 
-                    composable("plus") {
-                        PlusScreen(onBack = { navController.popBackStack() })
+                    if (BuildConfig.SHOW_PLUS) {
+                        composable("plus") {
+                            PlusScreen(onBack = { navController.popBackStack() })
+                        }
                     }
                 }
             }
@@ -442,6 +482,38 @@ fun OrbitApp(
             onConfirm = { title, tag, estimate ->
                 viewModel.addTask(title, tag, estimate)
                 showAddTask = false
+            },
+        )
+    }
+
+    if (precisePromptSessionId != null) {
+        val colors = LocalOrbitColors.current
+        val dismissPrompt = {
+            precisePromptSessionId = null
+            viewModel.markPreciseAlarmPromptSeen()
+        }
+        AlertDialog(
+            onDismissRequest = dismissPrompt,
+            containerColor = colors.surface,
+            title = { Text("Precise alarms are off", color = colors.text) },
+            text = {
+                Text(
+                    "Android may delay the end-of-session alert. The countdown itself stays accurate. " +
+                        "Allow precise alarms in Android settings for on-time alerts. You can change " +
+                        "this later in Preferences.",
+                    color = colors.muted,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        dismissPrompt()
+                        onRequestExactAlarm()
+                    }
+                ) { Text("Open settings") }
+            },
+            dismissButton = {
+                TextButton(onClick = dismissPrompt) { Text("Not now") }
             },
         )
     }

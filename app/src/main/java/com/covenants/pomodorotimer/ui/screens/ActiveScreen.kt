@@ -63,7 +63,6 @@ import java.util.TimeZone
 fun ActiveScreen(
     state: AppUiState,
     notificationsGranted: Boolean,
-    exactAlarmsAllowed: Boolean,
     onBack: () -> Unit,
     onTogglePause: () -> Unit,
     onAddFive: () -> Unit,
@@ -73,7 +72,6 @@ fun ActiveScreen(
     onDismissBreak: () -> Unit,
     onAcknowledge: () -> Unit,
     onRequestNotifications: () -> Unit,
-    onRequestExactAlarm: () -> Unit,
 ) {
     val colors = LocalOrbitColors.current
     val active = state.active
@@ -349,29 +347,15 @@ fun ActiveScreen(
             }
         }
 
-        if ((!notificationsGranted || (!exactAlarmsAllowed && !isStopwatch)) &&
-            (state.isRunning || state.isPaused)
-        ) {
+        if (!notificationsGranted && (state.isRunning || state.isPaused)) {
             Spacer(Modifier.height(14.dp))
-            if (!notificationsGranted) {
-                PermissionNotice(
-                    icon = Icons.Rounded.NotificationsOff,
-                    title = "Alerts are off",
-                    body = "Your timer still runs accurately, but Android cannot show the end alert.",
-                    action = "Allow",
-                    onAction = onRequestNotifications,
-                )
-                Spacer(Modifier.height(8.dp))
-            }
-            if (!exactAlarmsAllowed && !isStopwatch) {
-                PermissionNotice(
-                    icon = Icons.Rounded.TimerOff,
-                    title = "Precise alerts unavailable",
-                    body = "Android may delay the completion alert. The countdown itself stays correct.",
-                    action = "Settings",
-                    onAction = onRequestExactAlarm,
-                )
-            }
+            PermissionNotice(
+                icon = Icons.Rounded.NotificationsOff,
+                title = "Alerts are off",
+                body = "Your timer still runs accurately, but Android cannot show the end alert.",
+                action = "Allow",
+                onAction = onRequestNotifications,
+            )
         }
 
         Spacer(Modifier.height(14.dp))

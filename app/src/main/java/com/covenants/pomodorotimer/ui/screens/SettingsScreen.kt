@@ -24,7 +24,6 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -47,7 +46,6 @@ import com.covenants.pomodorotimer.core.model.AppSettings
 import com.covenants.pomodorotimer.core.model.ChimeChoice
 import com.covenants.pomodorotimer.core.model.ThemeChoice
 import com.covenants.pomodorotimer.ui.components.DividerLine
-import com.covenants.pomodorotimer.ui.components.IconCircleButton
 import com.covenants.pomodorotimer.ui.components.OrbitCard
 import com.covenants.pomodorotimer.ui.components.ScreenHeader
 import com.covenants.pomodorotimer.ui.components.SectionLabel
@@ -76,6 +74,7 @@ fun SettingsScreen(
     onDeleteHistory: () -> Unit,
     onNavigateRoutine: () -> Unit,
     onNavigateConstellations: () -> Unit,
+    showPlus: Boolean,
     onNavigatePlus: () -> Unit,
 ) {
     val colors = LocalOrbitColors.current
@@ -92,13 +91,6 @@ fun SettingsScreen(
         ScreenHeader(
             eyebrow = "Make it your own",
             title = "Preferences",
-            trailing = {
-                IconCircleButton(
-                    icon = Icons.Rounded.Settings,
-                    contentDescription = "Preferences",
-                    onClick = {},
-                )
-            },
         )
         Spacer(Modifier.height(18.dp))
 
@@ -273,24 +265,26 @@ fun SettingsScreen(
                 onClick = onNavigateConstellations,
                 trailing = { Chevron() },
             )
-            DividerLine()
-            SettingsRow(
-                title = "Lodestar Plus",
-                subtitle = "Optional upgrades. Core timers stay free.",
-                onClick = onNavigatePlus,
-                trailing = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Rounded.AutoAwesome,
-                            contentDescription = null,
-                            tint = colors.accent,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(5.dp))
-                        Chevron()
-                    }
-                },
-            )
+            if (showPlus) {
+                DividerLine()
+                SettingsRow(
+                    title = "Lodestar Plus",
+                    subtitle = "Optional upgrades. Core timers stay free.",
+                    onClick = onNavigatePlus,
+                    trailing = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Rounded.AutoAwesome,
+                                contentDescription = null,
+                                tint = colors.accent,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(5.dp))
+                            Chevron()
+                        }
+                    },
+                )
+            }
         }
 
         Spacer(Modifier.height(18.dp))

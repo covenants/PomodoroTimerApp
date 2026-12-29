@@ -40,6 +40,7 @@ class SettingsStore(context: Context) {
             fullScreenAlerts = prefs[Keys.FULL_SCREEN] ?: false,
             lastMode = prefs[Keys.LAST_MODE].toEnum(TimerMode.FOCUS),
             onboardingSeen = prefs[Keys.ONBOARDING] ?: false,
+            preciseAlarmPromptSeen = prefs[Keys.PRECISE_ALARM_PROMPT] ?: false,
         )
     }
 
@@ -66,6 +67,7 @@ class SettingsStore(context: Context) {
     suspend fun setFullScreenAlerts(value: Boolean) = put(Keys.FULL_SCREEN, value)
     suspend fun setLastMode(value: TimerMode) = put(Keys.LAST_MODE, value.name)
     suspend fun setOnboardingSeen(value: Boolean) = put(Keys.ONBOARDING, value)
+    suspend fun setPreciseAlarmPromptSeen(value: Boolean) = put(Keys.PRECISE_ALARM_PROMPT, value)
 
     suspend fun saveRoutine(routine: RoutineConfig) {
         store.edit { prefs ->
@@ -95,6 +97,7 @@ class SettingsStore(context: Context) {
         val FULL_SCREEN = booleanPreferencesKey("full_screen_alerts")
         val LAST_MODE = stringPreferencesKey("last_mode")
         val ONBOARDING = booleanPreferencesKey("onboarding_seen")
+        val PRECISE_ALARM_PROMPT = booleanPreferencesKey("precise_alarm_prompt_seen")
         val ROUTINE_NAME = stringPreferencesKey("routine_name")
         val FOCUS_MINUTES = intPreferencesKey("focus_minutes")
         val SHORT_BREAK = intPreferencesKey("short_break")

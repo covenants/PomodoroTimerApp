@@ -105,6 +105,7 @@ data class AppSettings(
     val fullScreenAlerts: Boolean = false,
     val lastMode: TimerMode = TimerMode.FOCUS,
     val onboardingSeen: Boolean = false,
+    val preciseAlarmPromptSeen: Boolean = false,
 )
 
 /** A plan for the stage that follows a completed or skipped stage. */

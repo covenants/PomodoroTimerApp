@@ -208,6 +208,10 @@ class MainViewModel(
         viewModelScope.launch { settingsStore.setFullScreenAlerts(value) }
     }
 
+    fun markPreciseAlarmPromptSeen() {
+        viewModelScope.launch { settingsStore.setPreciseAlarmPromptSeen(true) }
+    }
+
     fun addTask(title: String, tag: String?, estimateSessions: Int) {
         viewModelScope.launch {
             repository.addTask(title, tag, estimateSessions)

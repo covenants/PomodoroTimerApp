@@ -22,8 +22,13 @@ android {
         applicationId = "com.covenants.pomodorotimer"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 5
+        versionName = "1.0.4"
+
+        // Lodestar Plus has no working Google Play Billing integration yet. Keep every entry
+        // point behind this flag so the 1.0.3 Play release never shows a price or an upgrade
+        // button that cannot complete. Flip to true once Billing is implemented and tested.
+        buildConfigField("boolean", "SHOW_PLUS", "false")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

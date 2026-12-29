@@ -55,7 +55,6 @@ import com.covenants.pomodorotimer.ui.components.OrbitRing
 import com.covenants.pomodorotimer.ui.components.PresetChip
 import com.covenants.pomodorotimer.ui.components.PrimaryActionButton
 import com.covenants.pomodorotimer.ui.components.ScreenHeader
-import com.covenants.pomodorotimer.ui.components.SecondaryActionButton
 import com.covenants.pomodorotimer.ui.components.SectionLabel
 import com.covenants.pomodorotimer.ui.components.SegmentedModes
 import com.covenants.pomodorotimer.ui.theme.LocalOrbitColors
@@ -122,10 +121,19 @@ fun HomeScreen(
         Spacer(Modifier.height(20.dp))
         SegmentedModes(
             selected = mode,
-            onSelect = { selected ->
-                if (state.active == null) onSelectMode(selected)
-            },
+            enabled = state.active == null,
+            onSelect = onSelectMode,
         )
+        if (state.active != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "A session is active. Finish or end it to switch modes.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         Spacer(Modifier.height(26.dp))
 
         when (mode) {
@@ -427,9 +435,11 @@ private fun StopwatchHome(
         onClick = if (active != null) onOpenActive else onStart,
     )
     Spacer(Modifier.height(12.dp))
-    SecondaryActionButton(
-        text = "No lap tracking in this release",
-        onClick = {},
+    Text(
+        text = "Lap tracking is not part of this release.",
+        style = MaterialTheme.typography.bodySmall,
+        color = colors.faint,
+        textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
 }

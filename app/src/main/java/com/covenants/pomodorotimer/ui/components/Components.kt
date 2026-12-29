@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -234,6 +235,7 @@ fun SegmentedModes(
     selected: TimerMode,
     onSelect: (TimerMode) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     val colors = LocalOrbitColors.current
     val options = listOf(
@@ -258,8 +260,11 @@ fun SegmentedModes(
                     .height(42.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (active) colors.primary else Color.Transparent)
-                    .clickable { onSelect(mode) }
-                    .semantics { contentDescription = "$label mode${if (active) ", selected" else ""}" }
+                    .clickable(enabled = enabled) { onSelect(mode) }
+                    .semantics {
+                        contentDescription = "$label mode${if (active) ", selected" else ""}"
+                        if (!enabled) disabled()
+                    }
                     .padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
@@ -267,14 +272,14 @@ fun SegmentedModes(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (active) colors.onPrimary else colors.muted,
+                    tint = if (active) colors.onPrimary else if (enabled) colors.muted else colors.faint,
                     modifier = Modifier.size(15.dp),
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (active) colors.onPrimary else colors.muted,
+                    color = if (active) colors.onPrimary else if (enabled) colors.muted else colors.faint,
                     maxLines = 1,
                 )
             }
