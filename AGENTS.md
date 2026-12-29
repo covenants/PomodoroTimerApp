@@ -1,0 +1,7 @@
+## Mandatory Google Play source verification
+
+Commit small, coherent, tested changes frequently. Push and verify your working branch at each meaningful milestone, before handoffs and before finishing. Keep incomplete work on a feature branch. Never force push or include credentials, signing materials, private content or build output.
+
+**Hard stop before every Google Play write on every track**, including upload, listing changes, review submission, resubmission and promotion. Review active worktrees for missing release changes. Merge and push the complete tested release source to GitHub main. Use a clean release checkout of the correct app. Verify the full release SHA equals both HEAD and live refs/heads/main before building and immediately before the write. Use AI Factory control/play-main.mjs when available. Otherwise verify the origin, clean Git status including submodules, and live main using git ls-remote or authenticated GitHub. Cached refs, an open PR or a branch push are insufficient.
+
+Record the package ID, version name/code, track, full commit URL, UTC verification time and artifact SHA-256 in the release and Mac handoff. Match existing artifacts to their build receipts for promotions. Record the listing diff for metadata-only edits. If evidence is missing, the remote has changed, work conflicts, or access is unavailable, block the submission and report why. Rebuild when source changes. Preserve all holds and separate release approvals. Mac agents must fetch and verify the agreed commit before building.
