@@ -52,7 +52,7 @@ struct ClockState: Codable {
         return elapsed + max(0,delta)
     }
     func display(_ now: Stamp) -> Int {
-        if stage == .watch { return Int(used(now)) }
+        if stage == .watch { return phase == .finished ? (entries.last?.seconds ?? 0) : Int(used(now)) }
         if phase == .finished { return 0 }
         return active ? max(0,Int(ceil(duration-used(now)))) : Int(target)
     }

@@ -1,0 +1,448 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1EC05EB30971D607DB76ED79 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D638ECAD470295AE6BA3B42 /* Home.swift */; };
+		3B0B296EEA750BCCFC642B73 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D3964BAC2F46CE1EFBDCDD45 /* Assets.xcassets */; };
+		57EADDB98A8ECE0819E828D2 /* gentle_chime.wav in Resources */ = {isa = PBXBuildFile; fileRef = 01B1023B6F959530E1C5D379 /* gentle_chime.wav */; };
+		6AD9EC60D62E3519C5298431 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8206598AB81BEAD21BCC191 /* Store.swift */; };
+		6CA1879A2439BDB0FEBC351D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D5FDB92EF5B9619FB6A8039F /* PrivacyInfo.xcprivacy */; };
+		7F5CB8A168F8D9BE6A773112 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EF33950BA65772C6189E3E /* Flow.swift */; };
+		B0426912C96C7567B7E51228 /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADEF453BF8760EA6C9207AD3 /* Pages.swift */; };
+		E35EED3343C574979404EA9E /* chime.wav in Resources */ = {isa = PBXBuildFile; fileRef = 74D09A8F469C989686440CE7 /* chime.wav */; };
+		F24E24D8B1DD086CE39A5A27 /* bell.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3A6CDF6AD4941AFDC8CAE3E6 /* bell.wav */; };
+		FD7E1DF6873DC9330D604340 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82F10B8B173B6A43C45DECE6 /* Engine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8901CA2B1CCC8C6CF6C2E743 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 071CF7E5E46197BC9F60B16B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0499C30882FA66FFB01D6CD;
+			remoteInfo = Lodestar;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01B1023B6F959530E1C5D379 /* gentle_chime.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = gentle_chime.wav; sourceTree = "<group>"; };
+		0FA76F41552954A0A2F85C13 /* LodestarTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LodestarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A6CDF6AD4941AFDC8CAE3E6 /* bell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bell.wav; sourceTree = "<group>"; };
+		6950F8886D9B59D0AB019CD3 /* Lodestar.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Lodestar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		74D09A8F469C989686440CE7 /* chime.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = chime.wav; sourceTree = "<group>"; };
+		82F10B8B173B6A43C45DECE6 /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		8D638ECAD470295AE6BA3B42 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		A5EF33950BA65772C6189E3E /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
+		ADEF453BF8760EA6C9207AD3 /* Pages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pages.swift; sourceTree = "<group>"; };
+		D3964BAC2F46CE1EFBDCDD45 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D5FDB92EF5B9619FB6A8039F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F8206598AB81BEAD21BCC191 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		5AF36A7D5E278B1D1F64D346 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6950F8886D9B59D0AB019CD3 /* Lodestar.app */,
+				0FA76F41552954A0A2F85C13 /* LodestarTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		681228BDDA32925F89885CEF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D3964BAC2F46CE1EFBDCDD45 /* Assets.xcassets */,
+				3A6CDF6AD4941AFDC8CAE3E6 /* bell.wav */,
+				74D09A8F469C989686440CE7 /* chime.wav */,
+				82F10B8B173B6A43C45DECE6 /* Engine.swift */,
+				01B1023B6F959530E1C5D379 /* gentle_chime.wav */,
+				8D638ECAD470295AE6BA3B42 /* Home.swift */,
+				ADEF453BF8760EA6C9207AD3 /* Pages.swift */,
+				D5FDB92EF5B9619FB6A8039F /* PrivacyInfo.xcprivacy */,
+				F8206598AB81BEAD21BCC191 /* Store.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DD5A7E25911FE755A1A6821D /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A5EF33950BA65772C6189E3E /* Flow.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		FF94D116C87BDF61F335CF98 = {
+			isa = PBXGroup;
+			children = (
+				681228BDDA32925F89885CEF /* App */,
+				DD5A7E25911FE755A1A6821D /* UITests */,
+				5AF36A7D5E278B1D1F64D346 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C0499C30882FA66FFB01D6CD /* Lodestar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E06B48ACCB40E2DF7AC5081 /* Build configuration list for PBXNativeTarget "Lodestar" */;
+			buildPhases = (
+				9A95C173DD3CFDBEEC54D0BB /* Sources */,
+				B523F61983D3B3D1316304DD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Lodestar;
+			packageProductDependencies = (
+			);
+			productName = Lodestar;
+			productReference = 6950F8886D9B59D0AB019CD3 /* Lodestar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D1BAAB73C4D5C6B231521232 /* LodestarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F3D294C7A8D2FDB57DCE78B6 /* Build configuration list for PBXNativeTarget "LodestarTests" */;
+			buildPhases = (
+				C448CE9913C9D9E2BF80CEAA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F8D7D1209BAE37FB88107CD1 /* PBXTargetDependency */,
+			);
+			name = LodestarTests;
+			packageProductDependencies = (
+			);
+			productName = LodestarTests;
+			productReference = 0FA76F41552954A0A2F85C13 /* LodestarTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		071CF7E5E46197BC9F60B16B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C0499C30882FA66FFB01D6CD = {
+						DevelopmentTeam = YW4RC7UT7Q;
+					};
+					D1BAAB73C4D5C6B231521232 = {
+						TestTargetID = C0499C30882FA66FFB01D6CD;
+					};
+				};
+			};
+			buildConfigurationList = 52CE308436B58F4371748B5C /* Build configuration list for PBXProject "Lodestar" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FF94D116C87BDF61F335CF98;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5AF36A7D5E278B1D1F64D346 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0499C30882FA66FFB01D6CD /* Lodestar */,
+				D1BAAB73C4D5C6B231521232 /* LodestarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B523F61983D3B3D1316304DD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B0B296EEA750BCCFC642B73 /* Assets.xcassets in Resources */,
+				6CA1879A2439BDB0FEBC351D /* PrivacyInfo.xcprivacy in Resources */,
+				F24E24D8B1DD086CE39A5A27 /* bell.wav in Resources */,
+				E35EED3343C574979404EA9E /* chime.wav in Resources */,
+				57EADDB98A8ECE0819E828D2 /* gentle_chime.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9A95C173DD3CFDBEEC54D0BB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD7E1DF6873DC9330D604340 /* Engine.swift in Sources */,
+				1EC05EB30971D607DB76ED79 /* Home.swift in Sources */,
+				B0426912C96C7567B7E51228 /* Pages.swift in Sources */,
+				6AD9EC60D62E3519C5298431 /* Store.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C448CE9913C9D9E2BF80CEAA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F5CB8A168F8D9BE6A773112 /* Flow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F8D7D1209BAE37FB88107CD1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0499C30882FA66FFB01D6CD /* Lodestar */;
+			targetProxy = 8901CA2B1CCC8C6CF6C2E743 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		9281E8DEE30E97D61E743FAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.covenants.pomodorotimer.UITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Lodestar;
+			};
+			name = Release;
+		};
+		B22D2E4D58D2F92EC0B599C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YW4RC7UT7Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.covenants.pomodorotimer;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C62CA5C4125F10677CDF57CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DB37FA115280A20771D6B14A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.covenants.pomodorotimer.UITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Lodestar;
+			};
+			name = Debug;
+		};
+		F0393C59B7DBA8409E9EB656 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YW4RC7UT7Q;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.covenants.pomodorotimer;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FC6D148AFBA71870D0228A77 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		52CE308436B58F4371748B5C /* Build configuration list for PBXProject "Lodestar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C62CA5C4125F10677CDF57CE /* Debug */,
+				FC6D148AFBA71870D0228A77 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6E06B48ACCB40E2DF7AC5081 /* Build configuration list for PBXNativeTarget "Lodestar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B22D2E4D58D2F92EC0B599C7 /* Debug */,
+				F0393C59B7DBA8409E9EB656 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F3D294C7A8D2FDB57DCE78B6 /* Build configuration list for PBXNativeTarget "LodestarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB37FA115280A20771D6B14A /* Debug */,
+				9281E8DEE30E97D61E743FAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 071CF7E5E46197BC9F60B16B /* Project object */;
+}
