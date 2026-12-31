@@ -35,6 +35,7 @@ func timeString(_ seconds:Int)->String {
     return seconds >= 3600 ? String(format:"%02d:",seconds/3600)+mins : mins
 }
 struct Home: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @EnvironmentObject var store: Store
     @State var editing = false
     var c:ClockState { store.clock }
@@ -73,7 +74,8 @@ struct Home: View {
                 controls
                 if !c.active && c.phase != .ready { presets }
             }.padding()
-        }.background(base.gradient).navigationTitle(c.phase == .idle ? "Make time count." : c.stage.rawValue)
+        }.background(base.gradient).navigationTitle(c.phase == .idle ? (textSize.isAccessibilitySize ? "Lodestar" : "Make time count.") : c.stage.rawValue)
+        .navigationBarTitleDisplayMode(textSize.isAccessibilitySize ? .inline : .large)
         .toolbar { Button("Routine",systemImage:"slider.horizontal.3"){editing = true} }
         .sheet(isPresented:$editing){NavigationStack{Routine()}}
     }
